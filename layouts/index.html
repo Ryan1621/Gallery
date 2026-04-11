@@ -23,7 +23,7 @@
   <div class="home">
     <aside class="homeSidebar">
       <div class="homeTitle">
-        <a href="{{- "/" | relURL -}}">{{- site.Title -}}</a>
+        <a href="{{- site.Home.RelPermalink -}}">{{- site.Title -}}</a>
       </div>
       <div class="homeGalleries">
         {{- range $menus -}}
@@ -122,4 +122,3 @@
     }
   </style>
 {{- end -}}
-
