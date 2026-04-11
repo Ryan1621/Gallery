@@ -1,8 +1,14 @@
 {{- /* Title */ -}}
-{{- $page_title := "" -}}
-{{- with partial "function/currentMenuItem.html" . -}}
-  {{- $page_title = printf "%s" site.Title | printf "%s%s" " | " | printf "%s%s" .Title | printf "%s" -}}
+{{- $page_name := .Title -}}
+{{- if .IsHome -}}
+  {{- $page_name = "Home" -}}
 {{- end -}}
+{{- with partial "function/currentMenuItem.html" . -}}
+  {{- if and (ne .Title "") (ne .Title "404") -}}
+    {{- $page_name = .Title -}}
+  {{- end -}}
+{{- end -}}
+{{- $page_title := printf "%s | %s" $page_name site.Title -}}
 <title>{{- $page_title -}}</title>
 
 {{- /* Basic */ -}}

@@ -1,7 +1,7 @@
 ---
 type: _default
 layout: single
-url: /
+url: /gruyaert/
 menu:
   main:
     weight: 1
