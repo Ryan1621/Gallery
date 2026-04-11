@@ -1,0 +1,125 @@
+{{- define "main" -}}
+  {{- $menus := site.Menus.main -}}
+
+  {{- $heroPage := "" -}}
+  {{- range $menus -}}
+    {{- with .Page -}}
+      {{- $imgs := .Resources.ByType "image" -}}
+      {{- if gt (len $imgs) 0 -}}
+        {{- $heroPage = . -}}
+        {{- break -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $hero := "" -}}
+  {{- with $heroPage -}}
+    {{- $imgs := .Resources.ByType "image" -}}
+    {{- with index $imgs 0 -}}
+      {{- $hero = . -}}
+    {{- end -}}
+  {{- end -}}
+
+  <div class="home">
+    <aside class="homeSidebar">
+      <div class="homeTitle">
+        <a href="{{- "/" | relURL -}}">{{- site.Title -}}</a>
+      </div>
+      <div class="homeGalleries">
+        {{- range $menus -}}
+          <a class="homeGalleryLink" href="{{- .URL | relURL -}}">{{- .Title -}}</a>
+        {{- end -}}
+      </div>
+    </aside>
+
+    <main class="homeHero">
+      {{- with $hero -}}
+        <a class="homeHeroLink" href="{{- $heroPage.RelPermalink -}}">
+          <img class="homeHeroImg" src="{{- .RelPermalink -}}" alt="" loading="eager" />
+        </a>
+      {{- else -}}
+        <div class="homeHeroEmpty">
+          Add images to any gallery bundle (e.g. `content/MyGallery/1.jpg`) and this homepage will show one here.
+        </div>
+      {{- end -}}
+    </main>
+  </div>
+
+  <style>
+    .home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(240px, 320px) 1fr;
+      gap: 0;
+      background: white;
+    }
+    .homeSidebar {
+      border-right: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+    }
+    .homeTitle a {
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: inherit;
+    }
+    .homeGalleries {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+    .homeGalleryLink {
+      text-decoration: none;
+      color: inherit;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .homeGalleryLink:hover {
+      text-decoration: underline;
+    }
+    .homeHero {
+      padding: 24px;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+    }
+    .homeHeroLink {
+      width: min(1100px, 100%);
+      display: block;
+    }
+    .homeHeroImg {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      max-height: calc(100vh - 48px);
+    }
+    .homeHeroEmpty {
+      width: min(900px, 100%);
+      padding: 18px;
+      border: 1px dashed rgba(0, 0, 0, 0.25);
+      color: rgba(0, 0, 0, 0.7);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    @media (max-width: 860px), (hover: none) {
+      .home {
+        grid-template-columns: 1fr;
+      }
+      .homeSidebar {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .homeHeroImg {
+        max-height: none;
+      }
+    }
+  </style>
+{{- end -}}
+

@@ -4,8 +4,8 @@ timeout = "1200s"
 baseURL = 'https://bridget-demo.sped0n.com'
 # website title
 title = 'Bridget'
-# don't touch this
-disableKinds = ["section", "taxonomy", "term", "home"]
+# We enable the homepage so the site title link ("/") and GitHub Pages root work.
+disableKinds = ["section", "taxonomy", "term"]
 # robots.txt
 enableRobotsTXT = true
 
