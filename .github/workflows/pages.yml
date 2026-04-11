@@ -50,15 +50,26 @@ jobs:
 
       - name: Build Hugo site
         run: |
+          SITE_DIR="Site"
+          if [ ! -d "$SITE_DIR" ]; then
+            SITE_DIR="exampleSite"
+          fi
           hugo \
-            --source=Site \
+            --source="$SITE_DIR" \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: Site/public
+          path: ${{ github.workspace }}/Site/public
+        if: ${{ hashFiles('Site/public/**') != '' }}
+
+      - name: Upload Pages artifact (exampleSite fallback)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ github.workspace }}/exampleSite/public
+        if: ${{ hashFiles('Site/public/**') == '' }}
 
   deploy:
     needs: build
@@ -70,4 +81,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
