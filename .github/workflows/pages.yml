@@ -25,12 +25,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22.20.0"
-          cache: "pnpm"
 
-      - name: Setup pnpm (via Corepack)
-        run: |
-          corepack enable
-          corepack use pnpm@10.20.0
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "10.20.0"
+
+      - name: Setup pnpm cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
 
       - name: Install JS dependencies
         run: pnpm install --frozen-lockfile
@@ -48,28 +55,25 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Choose Site Directory
+        run: |
+          if [ -d "Site" ]; then
+            echo "SITE_DIR=Site" >> "$GITHUB_ENV"
+          else
+            echo "SITE_DIR=exampleSite" >> "$GITHUB_ENV"
+          fi
+
       - name: Build Hugo site
         run: |
-          SITE_DIR="Site"
-          if [ ! -d "$SITE_DIR" ]; then
-            SITE_DIR="exampleSite"
-          fi
           hugo \
-            --source="$SITE_DIR" \
+            --source="${SITE_DIR}" \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ github.workspace }}/Site/public
-        if: ${{ hashFiles('Site/public/**') != '' }}
-
-      - name: Upload Pages artifact (exampleSite fallback)
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ github.workspace }}/exampleSite/public
-        if: ${{ hashFiles('Site/public/**') == '' }}
+          path: ${{ env.SITE_DIR }}/public
 
   deploy:
     needs: build
