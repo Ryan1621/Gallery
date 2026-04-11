@@ -26,7 +26,8 @@
   }
 
   img {
-    max-height: calc(var(--window-height) - 2 * var(--nav-height));
+    // Keep 10% top and 10% bottom breathing room in gallery view.
+    max-height: 80vh;
     max-width: 100%;
     width: auto;
     object-fit: contain;
