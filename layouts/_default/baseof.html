@@ -7,6 +7,40 @@
     {{- partial "head/meta.html" . -}}
     {{- partial "head/seo.html" . -}}
     {{- partial "head/favicon.html" . -}}
+    <script>
+      ;(() => {
+        const key = 'theme-preference'
+        const root = document.documentElement
+
+        const apply = (value) => {
+          if (value === 'dark' || value === 'light') {
+            root.dataset.theme = value
+          } else {
+            delete root.dataset.theme
+          }
+        }
+
+        const currentSystemTheme = () =>
+          window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+
+        try {
+          apply(localStorage.getItem(key))
+        } catch {}
+
+        document.addEventListener(
+          'dblclick',
+          () => {
+            const current = root.dataset.theme || currentSystemTheme()
+            const next = current === 'dark' ? 'light' : 'dark'
+            apply(next)
+            try {
+              localStorage.setItem(key, next)
+            } catch {}
+          },
+          { passive: true }
+        )
+      })()
+    </script>
   </head>
   <body lang="{{- site.LanguageCode -}}">
     <div id="main">

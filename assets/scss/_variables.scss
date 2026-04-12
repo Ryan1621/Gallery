@@ -1,10 +1,67 @@
 :root {
+  color-scheme: light;
+
   --window-height: 100vh;
   --nav-height: 2rem;
   --space-standard: 0.625rem;
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #111111;
+  --color-border-soft: rgba(0, 0, 0, 0.06);
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.25);
+  --color-muted: rgba(0, 0, 0, 0.7);
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-cursor-text: #ffffff;
 
   --z-curtain: 200;
   --z-nav-gallery: 500;
   --z-cursor: 600;
   --z-nav: 800;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-bg: #101113;
+    --color-surface: #17181c;
+    --color-text: #f2f2ef;
+    --color-border-soft: rgba(255, 255, 255, 0.12);
+    --color-border: rgba(255, 255, 255, 0.16);
+    --color-border-strong: rgba(255, 255, 255, 0.32);
+    --color-muted: rgba(242, 242, 239, 0.74);
+    --color-overlay: rgba(0, 0, 0, 0.65);
+    --color-cursor-text: #f5f5f5;
+  }
+}
+
+// Manual overrides (set by user action) should win over system preference.
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #111111;
+  --color-border-soft: rgba(0, 0, 0, 0.06);
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-strong: rgba(0, 0, 0, 0.25);
+  --color-muted: rgba(0, 0, 0, 0.7);
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-cursor-text: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #101113;
+  --color-surface: #17181c;
+  --color-text: #f2f2ef;
+  --color-border-soft: rgba(255, 255, 255, 0.12);
+  --color-border: rgba(255, 255, 255, 0.16);
+  --color-border-strong: rgba(255, 255, 255, 0.32);
+  --color-muted: rgba(242, 242, 239, 0.74);
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --color-cursor-text: #f5f5f5;
 }

@@ -8,7 +8,7 @@
   cursor: none;
   pointer-events: none;
 
-  color: white;
+  color: var(--color-cursor-text);
   mix-blend-mode: difference;
 
   .cursorInner {

@@ -11,7 +11,7 @@
 
   width: 100vw;
   height: calc(var(--window-height) - var(--nav-height));
-  background: white;
+  background: var(--color-surface);
   transform: translate3d(0, 100%, 0);
 
   .galleryInner {
@@ -82,7 +82,7 @@
   width: 100vw;
   height: var(--window-height);
 
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--color-overlay);
   opacity: 0;
 
   pointer-events: none;
