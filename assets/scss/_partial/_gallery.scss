@@ -30,6 +30,9 @@
 
   img {
     // Slide padding guarantees visible breathing room above and below.
+    box-sizing: border-box;
+    padding: var(--photo-frame-size);
+    background: var(--photo-frame-color);
     max-height: 100%;
     max-width: 100%;
     width: auto;

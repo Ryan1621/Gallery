@@ -10,6 +10,10 @@
     position: sticky;
     top: calc(var(--window-height) * 0.4);
 
+    box-sizing: border-box;
+    padding: var(--photo-frame-size);
+    background: var(--photo-frame-color);
+
     width: 60vw;
     height: 20vh;
 

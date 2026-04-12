@@ -14,6 +14,8 @@
   --color-muted: rgba(0, 0, 0, 0.7);
   --color-overlay: rgba(0, 0, 0, 0.5);
   --color-cursor-text: #ffffff;
+  --photo-frame-size: 0px;
+  --photo-frame-color: #ffffff;
 
   --z-curtain: 200;
   --z-nav-gallery: 500;
@@ -34,6 +36,8 @@
     --color-muted: rgba(242, 242, 239, 0.74);
     --color-overlay: rgba(0, 0, 0, 0.65);
     --color-cursor-text: #f5f5f5;
+    --photo-frame-size: 10px;
+    --photo-frame-color: #ffffff;
   }
 }
 
@@ -50,6 +54,8 @@
   --color-muted: rgba(0, 0, 0, 0.7);
   --color-overlay: rgba(0, 0, 0, 0.5);
   --color-cursor-text: #ffffff;
+  --photo-frame-size: 0px;
+  --photo-frame-color: #ffffff;
 }
 
 :root[data-theme='dark'] {
@@ -64,4 +70,6 @@
   --color-muted: rgba(242, 242, 239, 0.74);
   --color-overlay: rgba(0, 0, 0, 0.65);
   --color-cursor-text: #f5f5f5;
+  --photo-frame-size: 10px;
+  --photo-frame-color: #ffffff;
 }

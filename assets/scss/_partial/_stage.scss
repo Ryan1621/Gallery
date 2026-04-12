@@ -19,4 +19,12 @@
     opacity: 0;
     pointer-events: none;
   }
+
+  &.open {
+    img {
+      box-sizing: border-box;
+      padding: var(--photo-frame-size);
+      background: var(--photo-frame-color);
+    }
+  }
 }
