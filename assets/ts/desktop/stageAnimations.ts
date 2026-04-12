@@ -17,6 +17,10 @@ import type { HistoryItem } from './state'
 
 type SetLoading = (value: boolean) => void
 
+// Desktop "opened" stage image scale (second layer after click).
+// < 1 keeps visible space around the image instead of edge-to-edge fill.
+const OPEN_STAGE_SCALE = 0.8
+
 export function setLoaderForHiresImage(args: {
   gsap: typeof gsap
   img: DesktopImage
@@ -142,7 +146,7 @@ export function syncStagePosition(args: {
 
   hires(getImagesFromIndexes(imgs, indexArrayToHires))
   gsap.set(getImagesFromIndexes(imgs, indexArrayToCleanup), { opacity: 0 })
-  gsap.set(current, { x: 0, y: 0, scale: 1 })
+  gsap.set(current, { x: 0, y: 0, scale: OPEN_STAGE_SCALE })
   setLoaderForHiresImage({ gsap, img: current, mounted, setIsLoading })
 }
 
@@ -206,7 +210,7 @@ export async function expandStage(args: {
   })
   tl.to(current, {
     delay: 0.1,
-    scale: 1,
+    scale: OPEN_STAGE_SCALE,
     ease: 'power3.inOut'
   })
 
