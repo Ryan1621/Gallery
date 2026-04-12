@@ -22,6 +22,12 @@
 
   &.open {
     img {
+      // In open mode, size by intrinsic image dimensions (bounded by viewport)
+      // so the frame hugs each photo instead of a fixed viewport-sized box.
+      width: auto;
+      height: auto;
+      max-width: calc(100vw - 20vh - (2 * var(--photo-frame-size)));
+      max-height: calc(var(--window-height) - 20vh - (2 * var(--photo-frame-size)));
       box-shadow: 0 0 0 var(--photo-frame-size) var(--photo-frame-color);
     }
   }

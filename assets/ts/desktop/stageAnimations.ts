@@ -19,7 +19,7 @@ type SetLoading = (value: boolean) => void
 
 // Desktop "opened" stage image scale (second layer after click).
 // < 1 keeps visible space around the image instead of edge-to-edge fill.
-const OPEN_STAGE_SCALE = 0.8
+const OPEN_STAGE_SCALE = 1
 
 export function setLoaderForHiresImage(args: {
   gsap: typeof gsap
