@@ -8,11 +8,22 @@
   cursor: none;
   pointer-events: none;
 
-  color: var(--color-cursor-text);
-  mix-blend-mode: difference;
-
   .cursorInner {
     transform: translate3d(-50%, -50%, 0);
+    padding: 0.38rem 0.6rem;
+    min-width: 4.25rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    line-height: 1;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    border: 1px solid rgba(0, 0, 0, 0.75);
+    // Keep readable over bright/dark images without manual per-image tuning.
+    mix-blend-mode: difference;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
   }
 }
 
