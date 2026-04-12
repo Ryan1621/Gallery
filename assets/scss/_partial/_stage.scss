@@ -22,9 +22,7 @@
 
   &.open {
     img {
-      box-sizing: border-box;
-      padding: var(--photo-frame-size);
-      background: var(--photo-frame-color);
+      box-shadow: 0 0 0 var(--photo-frame-size) var(--photo-frame-color);
     }
   }
 }
